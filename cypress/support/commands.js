@@ -1,25 +1,33 @@
-// ***********************************************
-// This example commands.js shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+Cypress.Commands.add('postUser', (newUser, token) => {
+    return cy.api({
+        method: 'POST',
+        url: 'https://gorest.in/public/v2/users',
+        body: newUser,
+        headers: {
+            Authorization: `Bearer ${token}`
+        },
+        failOnStatusCode: false
+    })
+})
+
+Cypress.Commands.add('getUser', (token) => {
+    return cy.api({
+        method: 'GET',
+        url: 'https://gorest.in/public/v2/users?per_page=100',
+        headers: {
+            Authorization: `Bearer ${token}`
+        },
+        failOnStatusCode: false
+    })
+})
+
+Cypress.Commands.add('deleteUser', (id, token) => {
+    return cy.api({
+        method: 'DELETE',
+        url: `https://gorest.in/public/v2/users/${id}`,
+        headers: {
+            Authorization: `Bearer ${token}`
+        },
+        failOnStatusCode: false
+    })
+})

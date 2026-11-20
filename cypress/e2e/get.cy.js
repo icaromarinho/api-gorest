@@ -1,29 +1,31 @@
 /// <reference types="cypress" />
 
+import { faker } from "@faker-js/faker"
+
 describe('GET /public/v2/users', () => {
 
     const actors = [
         {
             name: "Sylvester Stallone",
-            email: "sly@stallone.com",
+            email: faker.internet.email().toLowerCase(),
             gender: "male",
             status: "active"
         },
         {
             name: "Nicolas Cage",
-            email: "cage@cage.com",
+            email: faker.internet.email().toLowerCase(),
             gender: "male",
             status: "active"
         },
         {
             name: "Emma Stone",
-            email: "emma@stone.com",
+            email: faker.internet.email().toLowerCase(),
             gender: "female",
             status: "active"
         },
         {
             name: "Michael C. Hall",
-            email: "michael@hall.com",
+            email: faker.internet.email().toLowerCase(),
             gender: "male",
             status: "inactive"
         }
@@ -36,15 +38,7 @@ describe('GET /public/v2/users', () => {
 
             actors.forEach((actor) => {
 
-                cy.api({
-                    method: 'POST',
-                    url: 'https://gorest.in/public/v2/users',
-                    body: actor,
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    },
-                    failOnStatusCode: false
-                }).then(response => {
+                cy.postUser(actor, token).then(response => {
                     expect(response.status).to.eq(201)
 
                     createdUserIds.push(response.body.id)
@@ -57,14 +51,7 @@ describe('GET /public/v2/users', () => {
     it('Deve retornar todos os usuários', () => {
 
         cy.env(['token']).then(({ token }) => {
-            cy.api({
-                method: 'GET',
-                url: 'https://gorest.in/public/v2/users?per_page=100',
-                headers: {
-                    Authorization: `Bearer ${token}`
-                },
-                failOnStatusCode: false
-            }).then(response => {
+            cy.getUser(token).then(response => {
                 expect(response.status).to.eq(200)
 
                 actors.forEach((actor) => {
@@ -83,14 +70,8 @@ describe('GET /public/v2/users', () => {
         cy.env(['token']).then(({ token }) => {
 
             createdUserIds.forEach((id) => {
-                cy.api({
-                    method: 'DELETE',
-                    url: `https://gorest.in/public/v2/users/${id}`,
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    },
-                    failOnStatusCode: false
-                }).then(response => {
+
+                cy.deleteUser(id, token).then(response => {
                     expect(response.status).to.eq(204)
                 })
             })
