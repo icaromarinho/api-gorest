@@ -21,6 +21,17 @@ Cypress.Commands.add('getUser', (token) => {
     })
 })
 
+Cypress.Commands.add('getUserById', (id, token) => {
+    return cy.api({
+        method: 'GET',
+        url: `https://gorest.in/public/v2/users/${id}`,
+        headers: {
+            Authorization: `Bearer ${token}`
+        },
+        failOnStatusCode: false
+    })
+})
+
 Cypress.Commands.add('putUser', (id, updatedUser, token) => {
     return cy.api({
         method: 'PUT',
