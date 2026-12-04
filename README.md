@@ -213,6 +213,11 @@ No GitHub:
 
 O workflow utiliza esse segredo por meio da variável de ambiente `CYPRESS_token`, permitindo que o Cypress disponibilize a credencial aos testes sem expô-la diretamente no código.
 
+## 📄 Licença
+
+Este projeto está licenciado sob a licença MIT.
+Consulte o arquivo [LICENSE](LICENSE) para obter mais informações.
+
 ---
 
 **Projeto desenvolvido para fins de estudo e portfólio profissional em Quality Assurance (QA).**
